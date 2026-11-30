@@ -1,18 +1,16 @@
-# Project 1: Customer Feedback Analyzer (Gen AI) Groq
-
-This is your first full project. It puts together almost everything from the course into one real, useful app.
+# Customer Feedback Analyzer (Gen AI) groq
 
 **The problem:** A restaurant owner has dozens of customer reviews and no time to read them all. They want a simple tool: paste the reviews, click a button, and instantly see how customers feel and what they keep complaining about.
 
-**What you will build:**
-- A **backend** (FastAPI) that uses Gemini to analyze one review.
+**What I build:**
+- A **backend** (FastAPI) that uses Groq to analyze one review.
 - A **frontend** (Streamlit dashboard) that the owner actually clicks on. It sends every review to your backend and shows a summary.
 
-The fun part: the frontend calls your *own* backend the same way you called the currency API in Lesson 9. You are now on both sides of the API.
+The fun part: the frontend calls *own* backend API
 
 ---
 
-## What each lesson gave you
+## What I learned from this project 
 
 | From lesson | Used here for |
 |---|---|
@@ -34,7 +32,7 @@ cd 11_project_feedback_analyzer
 uv add "fastapi[standard]" google-genai python-dotenv pydantic streamlit requests
 ```
 
-Put your Gemini key in a `.env` file:
+Put your Gemini key in a `.env` file (see `sample.env`):
 
 ```
 GROQ_API_KEY=your_groq_api_key_here
@@ -44,7 +42,7 @@ GROQ_API_KEY=your_groq_api_key_here
 
 ## Step 2: The backend (`api.py`)
 
-This is almost the same as the sentiment API from Lesson 10. We just add one more field to the answer: a one-word **theme** (like "delivery" or "taste"), so the owner can see *what* people talk about.
+This is almost the same as the sentiment API. I just add one more field to the answer: a one-word **theme** (like "delivery" or "taste"), so the owner can see *what* people talk about.
 
 The full code is in `api.py`. The important part is the answer shape:
 
@@ -93,7 +91,7 @@ for review in reviews:
         results.append({"review": review, "label": "error", "score": 0, "theme": "error"})
 ```
 
-Then we build a small summary the owner cares about: how many reviews, the average score, the percent that are positive, and the single theme people mention most. Finally, a **Save to database** button writes every review into a SQLite table (`feedback.db`), and a **Saved history** section reads them all back. This is the read/write database idea from Lesson 12 — now the business keeps a growing record of all feedback, not just one report.
+Then we build a small summary the owner cares about: how many reviews, the average score, the percent that are positive, and the single theme people mention most. Finally, a **Save to database** button writes every review into a SQLite table (`feedback.db`), and a **Saved history** section reads them all back. now the business keeps a growing record of all feedback, not just one report.
 
 ---
 
@@ -120,7 +118,7 @@ If the frontend shows "error" rows, the most common reason is that the backend i
 
 ---
 
-## Make it your own (your turn)
+## Advanced Implement Points 
 
 The project works, but a real project is never "finished." Try these:
 
@@ -131,6 +129,6 @@ The project works, but a real project is never "finished." Try these:
 
 ---
 
-## You did it
+## What I did 
 
-You just built a two-part AI application: a backend service and a dashboard that talks to it. This is the real shape of most AI products. From here, you can swap the "analyze a review" idea for almost anything — summarize documents, tag support tickets, draft replies — and the structure stays the same.
+I just built a two-part AI application: a backend service and a dashboard that talks to it. This is the real shape of most AI products. From here, I can swap the "analyze a review" idea for almost anything — summarize documents, tag support tickets, draft replies — and the structure stays the same.
