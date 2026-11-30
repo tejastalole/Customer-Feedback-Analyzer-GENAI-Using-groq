@@ -1,4 +1,4 @@
-# Project 1: Customer Feedback Analyzer (Gen AI)
+# Project 1: Customer Feedback Analyzer (Gen AI) Groq
 
 This is your first full project. It puts together almost everything from the course into one real, useful app.
 
@@ -34,10 +34,10 @@ cd 11_project_feedback_analyzer
 uv add "fastapi[standard]" google-genai python-dotenv pydantic streamlit requests
 ```
 
-Put your Gemini key in a `.env` file (see `sample.env`):
+Put your Gemini key in a `.env` file:
 
 ```
-GOOGLE_API_KEY=your_key_here
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
 ---
